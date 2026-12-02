@@ -55,8 +55,10 @@ namespace trocq.data {
   
   func arrow param-class -> term.
   arrow (uvar as C) T :- !,
+    prune T [],
     declare_constraint (arrow C T) [C].
   arrow (pc _ _ as C) T :- !,
+    prune T [],
     trocq.db.param-arrow C Const, !,
     coq.env.global (const Const) PArr,
     if (param-class.requires-axiom C)
@@ -65,8 +67,10 @@ namespace trocq.data {
 
   func forall param-class -> term.
   forall (uvar as C) T :- !,
+    prune T [],
     declare_constraint (forall C T) [C].
   forall C T :-
+    prune T [],
     trocq.db.param-forall C Const, !,
     coq.env.global (const Const) PPi,
     if (param-class.requires-axiom C)
@@ -75,8 +79,10 @@ namespace trocq.data {
 
   func r param-class -> term.
   r (uvar as C) T :- !,
+    prune T [],
     declare_constraint (r C T) [C].
   r C T :-
+    prune T [],
     trocq.db.r C Const, !,
     coq.env.global (const Const) T.
 
@@ -103,13 +109,17 @@ namespace trocq.data {
 
   % {forget C1 C2} is the weakening function from C1 to C2 if C1 >= C2
   func forget param-class, param-class -> term.
-  forget (uvar as CA) (uvar as CB) T :- !, 
+  forget (uvar as CA) (uvar as CB) T :- !,
+    prune T [],
     declare_constraint (forget CA CB T) [CA,CB].
   forget (uvar as CA) (pc MB NB) T :- !, 
+    prune T [],
     declare_constraint (forget CA (pc MB NB) T) [CA].
   forget (pc MA NA) (uvar as CB) T :- !, 
+    prune T [],
     declare_constraint (forget (pc MA NA) CB T) [CB].
   forget CA CB W :- !,
+    prune W [],
     forget.aux CA CB Ws,
     (pi t t' tr\ 
       std.fold Ws tr (w0\ wx\ wx'\ coq.mk-app w0 [t,t',wx] wx') (WF t t' tr)
