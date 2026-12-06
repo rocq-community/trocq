@@ -169,6 +169,7 @@ pred weakener i:aterm, i:aterm, o:term.
 weakener (asort _ C) (asort _ C') Weakener :- !,
   trocq.data.forget C C' Weakener.
 weakener (aprod _ A P) (aprod _ B Q) Weakener :- !,
+  prune Weakener [],
   pi t t' tr ax x ax' x' xr\ [
     aterm->term ax x,
     term->aterm x ax,
