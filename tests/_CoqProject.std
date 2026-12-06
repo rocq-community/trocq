@@ -29,6 +29,7 @@ unit_transfer4.v
 unit_transfer5.v
 unit_twoTranslations.v
 unit_typeArrow.v
+unit_weaken_ho_args.v
 unit_type.v
 
 inductives/coverage.v
