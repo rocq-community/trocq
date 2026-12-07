@@ -23,6 +23,11 @@ Follow the instructions on https://github.com/coq-community/templates to regener
 [doi-shield]: https://zenodo.org/badge/DOI/10.5281/zenodo.10492403.svg
 [doi-link]: https://doi.org/10.5281/zenodo.10492403
 
+
+**The usage of generative AI for producing contributions to Trocq is not permitted,
+this applies to code, comments and reviews, and any such contribution will not be reviewed nor integrated.
+We are not in favor of the usage of generative AI in our dependencies, and prefer LLM-free implementations when possible.**
+
 Trocq is a modular parametricity plugin for Coq. It can be used to
 achieve proof transfer by both translating a user goal into another,
 related, variant, and computing a proof that proves the corresponding implication.

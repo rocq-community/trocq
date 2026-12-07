@@ -11,6 +11,11 @@ synopsis: >-
   A modular parametricity plugin for proof transfer in Coq
 
 description: |-
+
+  **The usage of generative AI for producing contributions to Trocq is not permitted,
+  this applies to code, comments and reviews, and any such contribution will not be reviewed nor integrated.
+  We are not in favor of the usage of generative AI in our dependencies, and prefer LLM-free implementations when possible.**
+
   Trocq is a modular parametricity plugin for Coq. It can be used to
   achieve proof transfer by both translating a user goal into another,
   related, variant, and computing a proof that proves the corresponding implication.
@@ -70,7 +75,7 @@ maintainers:
 - name: Tomas Vallejos
   nickname: Tvallejos
 
-opam-file-maintainer: Enzo Crance <enzo.crance@inria.fr>
+opam-file-maintainer: Cyril Cohen <cyril.cohen@inria.fr>
 
 opam-file-version: dev
 
@@ -121,10 +126,6 @@ build: |-
 
 documentation: |-
   ## Documentation
-
-  The usage of generative AI for producing contributions to Trocq is not permitted,
-  this applies to code, comments and reviews, and any such contribution will not be reviewed nor integrated.
-  We are not in favor of the usage of generative AI in our dependencies, and prefer LLM-free implementations when possible.
   
   See the [tutorial](https://rocq-community.org/trocq/index.html#/quick-start) for concrete use cases.
   
