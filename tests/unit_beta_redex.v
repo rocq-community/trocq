@@ -45,6 +45,13 @@ Section BetaRedex.
             ) (H B)
     ) (fun t _ => t)).
         trocq.
+        enough (x : ((fun (H : Type -> T' unit unit -> Type) =>
+                forall (B : Type),
+                (fun (H0 : T' unit unit -> Type) =>
+                forall H1 : T' unit unit,
+                    (fun H2 : Type => (fun m : Type => m) H2 -> T' unit unit) (H0 H1)
+                ) (H B)
+            ) (fun t _ => t))).
     Abort.
 
 
