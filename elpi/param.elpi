@@ -168,18 +168,20 @@ param X T X' Witness :-
 pred weakener i:aterm, i:aterm, o:term.
 weakener (asort _ C) (asort _ C') Weakener :- !,
   trocq.data.forget C C' Weakener.
-weakener (aprod _ A P) (aprod _ B Q) Weakener :- !,
-  pi t t' tr ax x ax' x' xr\ [
-    aterm->term ax x,
-    term->aterm x ax,
-    aterm->term ax' x',
-    term->aterm x' ax',
-  ] => sigma XRWeakened TRWeakened\ (
-    util.mk-app {weakener B A} [x,x',xr] XRWeakened,
-    util.mk-app tr [x,x',XRWeakened] TRWeakened,
-    util.mk-app {weakener (P ax) (Q ax')} [app [t, x],app [t', x'],TRWeakened] (WeakenerF t t' tr x x' xr)
+weakener (aprod N A P) (aprod _ B Q) Weakener :- !,
+  %prune Weakener [],
+  @pi-decl _ _ t\
+  @pi-decl _ _ t'\
+  @pi-decl _ _ tr\
+  @param-pi-decl N A ax\ x'\ xr\ (
+    sigma X\ aterm->term ax X,
+    weakener B A WeakenerBA,
+    util.mk-app WeakenerBA [X,x',xr] (XRWeakened X x' xr),
+    util.mk-app tr [X,x',(XRWeakened X x' xr)] (TRWeakened t t' tr X x' xr),
+    weakener (P ax) (Q ax) WeakenerPQ,
+    util.mk-app WeakenerPQ [app [t, X],app [t', x'],TRWeakened t t' tr X x' xr] (WeakenerF t t' tr X x' xr)
   ),
-  Weakener = (fun _ _ t\ fun _ _ t'\ fun _ _ tr\ fun _ _ x\ fun _ _ x'\ fun _ _ xr\ 
+  Weakener = (fun _ _ t\ fun _ _ t'\ fun _ (RelT_ t t') tr\ fun _ _ x\ fun _ _ x'\ fun _ (RelX_ x x') xr\
     WeakenerF t t' tr x x' xr
   ).
 weakener (aapp [ (afun _ _ AF),AX1|AXs]) (aapp [(afun _ _ AF'),AX1'|AXs']) W :- !,
