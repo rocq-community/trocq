@@ -122,6 +122,10 @@ build: |-
 documentation: |-
   ## Documentation
 
+  The usage of generative AI for producing contributions to Trocq is not permitted,
+  this applies to code, comments and reviews, and any such contribution will not be reviewed nor integrated.
+  We are not in favor of the usage of generative AI in our dependencies, and prefer LLM-free implementations when possible.
+  
   See the [tutorial](https://rocq-community.org/trocq/index.html#/quick-start) for concrete use cases.
   
   In short, the plugin provides a tactic:
