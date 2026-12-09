@@ -80,11 +80,13 @@ Trocq is still a prototype. It is not yet packaged in Opam or Nix.
 There are however three ways to experiment with it, all documented
 in the [INSTALL.md file](INSTALL.md).
 
-## Documentation
+## Contributing
 
 The usage of generative AI for producing contributions to Trocq is not permitted,
 this applies to code, comments and reviews, and any such contribution will not be reviewed nor integrated.
 We are not in favor of the usage of generative AI in our dependencies, and prefer LLM-free implementations when possible.
+
+## Documentation
 
 See the [tutorial](https://rocq-community.org/trocq/index.html#/quick-start) for concrete use cases.
 
